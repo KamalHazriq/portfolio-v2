@@ -2,11 +2,12 @@ import Link from "next/link";
 import { nav, site } from "@/data/content";
 import { ThemeToggle } from "./ThemeToggle";
 import { Container } from "./Container";
+import { Magnetic } from "./Magnetic";
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
-      <Container wide className="flex h-16 items-center justify-between">
+    <header className="sticky top-4 z-40 px-4">
+      <Container wide className="glass flex h-14 items-center justify-between rounded-full">
         <Link
           href="/"
           className="text-sm font-semibold tracking-tight text-foreground"
@@ -26,7 +27,9 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
+          <Magnetic strength={0.35}>
+            <ThemeToggle />
+          </Magnetic>
         </nav>
       </Container>
     </header>

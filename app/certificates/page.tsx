@@ -24,10 +24,10 @@ export default function CertificatesPage() {
           line rather than listed individually.
         </p>
 
-        <ul className="mt-16 space-y-8">
+        <ul className="mt-16 space-y-4">
           {certificates.map((cert, i) => (
             <Reveal key={cert.title} delay={i * 40}>
-              <li className="flex flex-col gap-1 border-b border-border pb-8 last:border-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <li className="glass flex flex-col gap-1 rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 ease-out hover:border-accent/40 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <div>
                   <p className="font-medium text-foreground">{cert.title}</p>
                   <p className="text-sm text-muted-foreground">

@@ -4,6 +4,8 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { GradientMesh } from "@/components/GradientMesh";
+import { CursorGlow } from "@/components/CursorGlow";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,6 +36,8 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <Providers>
+          <GradientMesh />
+          <CursorGlow />
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -37,7 +37,7 @@ export default function XsollaCaseStudy() {
           Junior Integration Specialist, Partner Network Team · May 2025 – April 2026 · Kuala Lumpur
         </p>
 
-        <div className="mt-12 grid grid-cols-2 gap-6 border-y border-border py-8 md:grid-cols-4">
+        <div className="glass mt-12 grid grid-cols-2 gap-6 rounded-3xl p-8 md:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label}>
               <p className="text-2xl font-semibold text-foreground md:text-3xl">
@@ -190,7 +190,7 @@ export default function XsollaCaseStudy() {
                 ].map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
+                    className="glass rounded-full px-3 py-1 text-sm text-muted-foreground transition-transform duration-200 ease-out hover:scale-105"
                   >
                     {tech}
                   </span>

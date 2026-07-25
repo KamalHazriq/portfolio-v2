@@ -30,7 +30,7 @@ export default function ProjectsPage() {
 
             return (
               <Reveal key={project.id} delay={i * 40}>
-                <article className="rounded-2xl border border-border bg-card p-8">
+                <article className="glass rounded-2xl p-8 transition-[border-color,box-shadow] duration-300 ease-out hover:border-accent/40 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <p className="text-sm text-muted-foreground">

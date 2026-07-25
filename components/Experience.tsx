@@ -16,7 +16,7 @@ export function Experience() {
         <div className="space-y-14">
           {experience.map((entry, i) => (
             <Reveal key={entry.id} delay={i * 60}>
-              <article className="grid gap-2 md:grid-cols-[200px_1fr] md:gap-8">
+              <article className="glass grid gap-2 rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 ease-out hover:border-accent/40 hover:shadow-[0_2px_20px_rgba(0,0,0,0.06)] md:grid-cols-[200px_1fr] md:gap-8 md:p-8">
                 <div className="text-sm text-muted-foreground">
                   <p>{entry.period}</p>
                   <p className="mt-1">{entry.location}</p>
