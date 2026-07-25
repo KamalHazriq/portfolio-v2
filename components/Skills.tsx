@@ -30,7 +30,7 @@ export function Skills() {
             {skills.secondary.map((skill) => (
               <span
                 key={skill}
-                className="glass rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-foreground"
+                className="glass-chip rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-foreground"
               >
                 {skill}
               </span>

@@ -190,7 +190,7 @@ export default function XsollaCaseStudy() {
                 ].map((tech) => (
                   <span
                     key={tech}
-                    className="glass rounded-full px-3 py-1 text-sm text-muted-foreground transition-transform duration-200 ease-out hover:scale-105"
+                    className="glass-chip rounded-full px-3 py-1 text-sm text-muted-foreground transition-transform duration-200 ease-out hover:scale-105"
                   >
                     {tech}
                   </span>

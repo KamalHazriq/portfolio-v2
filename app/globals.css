@@ -95,6 +95,16 @@ body {
     inset 0 1px 0 var(--glass-highlight);
 }
 
+/* Small, frequently-repeated elements (tags, badges): same translucent material,
+   no backdrop-filter. Blurring a moving background behind dozens of tiny chips
+   costs the same per-element as a full panel for a barely-visible result. */
+.glass-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-right-color: var(--glass-border-soft);
+  border-bottom-color: var(--glass-border-soft);
+}
+
 @media (max-width: 640px) {
   .glass,
   .glass-thick {
@@ -122,12 +132,21 @@ body {
 
 .gradient-mesh > span {
   position: absolute;
-  width: 45vmax;
-  height: 45vmax;
+  width: 32vmax;
+  height: 32vmax;
   border-radius: 9999px;
-  filter: blur(80px);
+  filter: blur(56px);
   opacity: 0.25;
   will-change: transform;
+  transform: translateZ(0);
+}
+
+@media (max-width: 640px) {
+  .gradient-mesh > span {
+    width: 24vmax;
+    height: 24vmax;
+    filter: blur(36px);
+  }
 }
 
 .dark .gradient-mesh > span {

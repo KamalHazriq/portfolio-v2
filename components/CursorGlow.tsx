@@ -53,7 +53,6 @@ export function CursorGlow() {
         background:
           "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
         opacity: 0.12,
-        mixBlendMode: "plus-lighter",
       }}
     />
   );
