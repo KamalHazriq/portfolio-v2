@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored AI-agent skill reference material, not app source.
+    ".agents/**",
   ]),
 ]);
 

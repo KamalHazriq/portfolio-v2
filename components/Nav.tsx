@@ -1,13 +1,27 @@
+"use client";
+
 import Link from "next/link";
 import { nav, site } from "@/data/content";
 import { ThemeToggle } from "./ThemeToggle";
 import { Container } from "./Container";
 import { Magnetic } from "./Magnetic";
+import { useLiquidGlass } from "@/lib/useLiquidGlass";
 
 export function Nav() {
+  const glassRef = useLiquidGlass<HTMLDivElement>({
+    scale: -60,
+    chroma: 4,
+    blur: 3,
+    saturate: 1.6,
+  });
+
   return (
     <header className="sticky top-4 z-40 px-4">
-      <Container wide className="glass flex h-14 items-center justify-between rounded-full">
+      <Container
+        ref={glassRef}
+        wide
+        className="glass flex h-14 items-center justify-between rounded-full"
+      >
         <Link
           href="/"
           className="text-sm font-semibold tracking-tight text-foreground"

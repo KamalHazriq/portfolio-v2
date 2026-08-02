@@ -4,6 +4,7 @@ import { motion, useReducedMotion, type Variants } from "motion/react";
 import { about, site } from "@/data/content";
 import { Container } from "./Container";
 import { Magnetic } from "./Magnetic";
+import { useLiquidGlass } from "@/lib/useLiquidGlass";
 
 const container: Variants = {
   hidden: {},
@@ -23,6 +24,12 @@ const item: Variants = {
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const glassRef = useLiquidGlass<HTMLDivElement>({
+    scale: -60,
+    chroma: 4,
+    blur: 3,
+    saturate: 1.6,
+  });
 
   return (
     <section id="about" className="pt-20 pb-16 md:pt-28 md:pb-24">
@@ -70,6 +77,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
+            ref={glassRef}
             variants={item}
             className="glass glass-thick mt-8 inline-flex flex-wrap items-center gap-4 rounded-2xl p-4"
           >
