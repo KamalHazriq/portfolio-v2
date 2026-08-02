@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { rafThrottle } from "@/lib/rafThrottle";
 
 const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
 
@@ -31,12 +32,15 @@ export function CursorGlow() {
 
   useEffect(() => {
     if (!enabled) return;
-    function handleMove(e: PointerEvent) {
+    const handleMove = rafThrottle((e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
-    }
+    });
     window.addEventListener("pointermove", handleMove);
-    return () => window.removeEventListener("pointermove", handleMove);
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      handleMove.cancel();
+    };
   }, [enabled, x, y]);
 
   if (!enabled) return null;

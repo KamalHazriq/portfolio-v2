@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
 import type { Project } from "@/data/content";
+import { rafThrottle } from "@/lib/rafThrottle";
 
 const SPRING = { type: "spring" as const, stiffness: 200, damping: 20, mass: 0.5 };
 
@@ -15,17 +16,27 @@ export function ProjectCard({ project }: { project: Project }) {
   const springRotateX = useSpring(rotateX, SPRING);
   const springRotateY = useSpring(rotateY, SPRING);
 
+  const throttled = useRef<ReturnType<typeof rafThrottle<[MouseEvent<HTMLDivElement>]>> | null>(null);
+
+  useEffect(() => {
+    const fn = rafThrottle((e: MouseEvent<HTMLDivElement>) => {
+      const rect = ref.current?.getBoundingClientRect();
+      if (!rect) return;
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      rotateY.set(px * 10);
+      rotateX.set(py * -10);
+    });
+    throttled.current = fn;
+    return () => fn.cancel();
+  }, [rotateX, rotateY]);
+
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (shouldReduceMotion) return;
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateY.set(px * 10);
-    rotateX.set(py * -10);
+    throttled.current?.(e);
   }
 
   function handleMouseLeave() {
+    throttled.current?.cancel();
     rotateX.set(0);
     rotateY.set(0);
   }
@@ -83,7 +94,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMouseMove}
+      onMouseMove={shouldReduceMotion ? undefined : handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
         rotateX: springRotateX,

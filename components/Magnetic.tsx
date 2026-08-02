@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { rafThrottle } from "@/lib/rafThrottle";
 
 const SPRING = { type: "spring" as const, bounce: 0, duration: 0.4 };
 
@@ -21,15 +22,25 @@ export function Magnetic({
   const springX = useSpring(x, SPRING);
   const springY = useSpring(y, SPRING);
 
+  const throttled = useRef<ReturnType<typeof rafThrottle<[MouseEvent<HTMLDivElement>]>> | null>(null);
+
+  useEffect(() => {
+    const fn = rafThrottle((e: MouseEvent<HTMLDivElement>) => {
+      const rect = ref.current?.getBoundingClientRect();
+      if (!rect) return;
+      x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
+      y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
+    });
+    throttled.current = fn;
+    return () => fn.cancel();
+  }, [strength, x, y]);
+
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (shouldReduceMotion) return;
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
+    throttled.current?.(e);
   }
 
   function handleMouseLeave() {
+    throttled.current?.cancel();
     x.set(0);
     y.set(0);
   }
@@ -37,7 +48,7 @@ export function Magnetic({
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMouseMove}
+      onMouseMove={shouldReduceMotion ? undefined : handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
       className={`inline-block ${className}`}
