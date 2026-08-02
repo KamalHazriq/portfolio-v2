@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { GradientMesh } from "@/components/GradientMesh";
 import { CursorGlow } from "@/components/CursorGlow";
+import { GoatCounterPageview } from "@/components/GoatCounterPageview";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,7 +43,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <Script
+          data-goatcounter="https://kamalhazriq.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
         <Providers>
+          <GoatCounterPageview />
           <GradientMesh />
           <CursorGlow />
           <Nav />
