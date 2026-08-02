@@ -95,6 +95,7 @@ export type Project = {
   id: string;
   title: string;
   tag: string;
+  year: string;
   summary: string;
   detail: string;
   tech: string[];
@@ -107,6 +108,7 @@ export const projects: Project[] = [
     id: "xsolla-mall",
     title: "Xsolla Mall — Game & Influencer Landing Pages",
     tag: "Production · Xsolla",
+    year: "2025–2026",
     summary:
       "28 production landing pages for game publishers and influencers, built end-to-end on a global commerce platform.",
     detail:
@@ -116,9 +118,25 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "fire-tracker",
+    title: "Personal Net Worth & FIRE Tracker",
+    tag: "Personal project",
+    year: "2026 – Present",
+    summary:
+      "A local-first net worth tracker and FIRE simulator, replacing my old spreadsheet.",
+    detail:
+      "Built to replace my own Net Worth.xlsx workbook: an Excel-like tracker, a visual dashboard, an investments/holdings breakdown, and a FIRE simulation engine, plus an optional AI finance assistant. Shariah-neutral by design — no interest-based products are ever suggested. No cloud, no login — everything lives in a local SQLite file on my own machine.",
+    tech: ["React", "TypeScript", "Vite", "Express", "SQLite", "Recharts"],
+    link: {
+      href: "https://github.com/KamalHazriq/Personal-Net-Worth-FIRE-Tracker",
+      label: "View on GitHub",
+    },
+  },
+  {
     id: "eziparcel",
     title: "UKM EziParcel — Campus Parcel Management System",
-    tag: "Final Year Project · 2024",
+    tag: "Final Year Project",
+    year: "2024",
     summary:
       "Winner of UKM's Digital Innovation Award and Innovative Entrepreneurship Award, 2024.",
     detail:
@@ -132,7 +150,8 @@ export const projects: Project[] = [
   {
     id: "collectibles-store",
     title: "Collectibles Store — Product Catalog",
-    tag: "Solo project · 2023–2024",
+    tag: "Solo project",
+    year: "2023–2024",
     summary: "My first real CRUD project, built solo end to end.",
     detail:
       "A PHP + MySQL backend behind an HTML/CSS/JS storefront, built to learn the full loop of storing, retrieving, and displaying data.",
@@ -145,7 +164,8 @@ export const projects: Project[] = [
   {
     id: "tickletea",
     title: "TickleTea — Mobile App",
-    tag: "Group project · 2023",
+    tag: "Group project",
+    year: "2023",
     summary: "A tea-shop ordering app, from prototype to native build.",
     detail:
       "UI/UX prototyped in Figma, built natively with Java in Android Studio, with Firebase handling data.",
@@ -155,7 +175,8 @@ export const projects: Project[] = [
   {
     id: "digi-world",
     title: "Digi World — HCI Project",
-    tag: "Group project · 2022–2023",
+    tag: "Group project",
+    year: "2022–2023",
     summary: "Applying core UI/UX guidelines to a game app concept.",
     detail:
       "A Human-Computer Interaction group project designed and prototyped entirely in Figma.",
@@ -316,6 +337,19 @@ export const education: EducationEntry[] = [
     program: "Gifted-education pathway (pre-university)",
     period: "2015 – 2019",
   },
+];
+
+export type Stat = {
+  value: number;
+  suffix?: string;
+  label: string;
+};
+
+export const stats: Stat[] = [
+  { value: 453, label: "Jira tickets closed at Xsolla" },
+  { value: 100, suffix: "%", label: "Ticket closure rate" },
+  { value: 28, label: "Production landing pages shipped" },
+  { value: 20, suffix: "+", label: "Pages compliance-audited" },
 ];
 
 export const nav = [

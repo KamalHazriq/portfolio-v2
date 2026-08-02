@@ -40,11 +40,16 @@ export default function ProjectsPage() {
                         {project.title}
                       </h2>
                     </div>
-                    {project.featured ? (
-                      <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-                        Featured
+                    <div className="flex shrink-0 items-center gap-2">
+                      {project.featured ? (
+                        <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+                          Featured
+                        </span>
+                      ) : null}
+                      <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
+                        {project.year}
                       </span>
-                    ) : null}
+                    </div>
                   </div>
                   <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
                     {project.detail}

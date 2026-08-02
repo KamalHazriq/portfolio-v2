@@ -48,7 +48,12 @@ export function ProjectCard({ project }: { project: Project }) {
 
   const content = (
     <>
-      <p className="text-sm text-muted-foreground">{project.tag}</p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm text-muted-foreground">{project.tag}</p>
+        <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
+          {project.year}
+        </span>
+      </div>
       <h3 className="mt-2 text-lg font-semibold text-foreground">
         {project.title}
       </h3>
