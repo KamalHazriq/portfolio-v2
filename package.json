@@ -11,6 +11,7 @@
     "deploy": "npm run build:gh && gh-pages -d out --dotfiles --nojekyll"
   },
   "dependencies": {
+    "canvas-confetti": "^1.9.4",
     "motion": "^12.42.2",
     "next": "16.2.11",
     "next-themes": "^0.4.6",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

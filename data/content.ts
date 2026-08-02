@@ -343,11 +343,12 @@ export type Stat = {
   value: number;
   suffix?: string;
   label: string;
+  celebratory?: boolean;
 };
 
 export const stats: Stat[] = [
   { value: 453, label: "Jira tickets closed at Xsolla" },
-  { value: 100, suffix: "%", label: "Ticket closure rate" },
+  { value: 100, suffix: "%", label: "Ticket closure rate", celebratory: true },
   { value: 28, label: "Production landing pages shipped" },
   { value: 20, suffix: "+", label: "Pages compliance-audited" },
 ];

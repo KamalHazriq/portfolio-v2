@@ -50,10 +50,25 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="balance text-4xl font-semibold tracking-tight text-foreground md:text-6xl"
+            className="balance font-serif text-4xl font-medium tracking-tight text-foreground md:text-6xl"
           >
             Hi, I&rsquo;m Kamal
           </motion.h1>
+
+          <motion.p
+            variants={item}
+            aria-hidden="true"
+            className="mt-4 flex gap-3 text-xl md:text-2xl"
+          >
+            {["👋", "💻", "📊", "🎮", "📈", "🏆"].map((emoji) => (
+              <span
+                key={emoji}
+                className="inline-block transition-transform duration-200 ease-out hover:scale-125"
+              >
+                {emoji}
+              </span>
+            ))}
+          </motion.p>
 
           <motion.p
             variants={item}
